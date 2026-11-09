@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-const repoName = "spanish-with-monica";
-const isGithubPages = process.env.GITHUB_PAGES === "true";
-const basePath = isGithubPages ? `/${repoName}` : "";
+// Custom domains (and most hosts) serve from "/".
+// Only set BASE_PATH when you need a subpath, e.g. BASE_PATH=/spanish-with-monica
+const basePath = (process.env.BASE_PATH ?? "").replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
   output: "export",
@@ -11,8 +11,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  // Project Pages live at https://<user>.github.io/spanish-with-monica/
-  ...(isGithubPages
+  ...(basePath
     ? {
         basePath,
         assetPrefix: `${basePath}/`,

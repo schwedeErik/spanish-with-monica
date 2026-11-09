@@ -31,9 +31,8 @@ jobs:
         run: npm ci
 
       - name: Build static export
+        # Custom domain serves from "/" — do not set BASE_PATH=/spanish-with-monica
         run: npm run build
-        env:
-          GITHUB_PAGES: "true"
 
       - name: Add .nojekyll
         run: touch out/.nojekyll
