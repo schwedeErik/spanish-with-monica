@@ -1,27 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import {
   ArrowRight,
-  BookOpen,
   Check,
   ChevronDown,
-  Clock,
-  GraduationCap,
-  Heart,
   Mail,
   Menu,
-  MessageCircle,
   Phone,
   RotateCcw,
-  Sparkles,
-  Users,
   X,
 } from "lucide-react";
-
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const NAV_LINKS = [
   { href: "#booking", label: "Book" },
@@ -45,9 +35,9 @@ const PRACTICE_QUESTIONS: {
     level: "A1",
     prompt: "How do you say “My name is Ana” in Spanish?",
     options: [
-      { text: "Me llamo Ana", correct: true },
       { text: "Yo es Ana", correct: false },
       { text: "Mi nombre soy Ana", correct: false },
+      { text: "Me llamo Ana", correct: true },
       { text: "Yo llamo Ana", correct: false },
     ],
     tip: "Me llamo… is the standard A1 way to introduce yourself.",
@@ -133,12 +123,6 @@ const CEFR_LEVELS = [
     name: "Advanced",
     body: "Discuss nuanced topics, use precise vocabulary, and sound natural in demanding situations.",
   },
-] as const;
-
-const TRUST_BADGES = [
-  { icon: GraduationCap, label: "Psychologist & Spanish teacher" },
-  { icon: Users, label: "1-on-1 personalized lessons" },
-  { icon: BookOpen, label: "CEFR levels A1–C1" },
 ] as const;
 
 const LESSON_STEPS = [
@@ -235,7 +219,7 @@ const FAQ_ITEMS = [
 
 function SectionLabel({ children }: { children: string }) {
   return (
-    <p className="text-sm font-semibold tracking-[0.14em] text-accent uppercase">
+    <p className="text-xs font-semibold tracking-[0.22em] text-accent uppercase">
       {children}
     </p>
   );
@@ -283,14 +267,12 @@ function PracticeGame() {
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
-  // Stable initial order for SSR; shuffle after mount to avoid hydration mismatch
+  // The page is prerendered, so the first question uses its fixed data order
+  // (already mixed) to match the server HTML. Later questions and replays are
+  // shuffled in event handlers.
   const [shuffledOptions, setShuffledOptions] = useState(
     () => PRACTICE_QUESTIONS[0].options,
   );
-
-  useEffect(() => {
-    setShuffledOptions(shuffleOptions(PRACTICE_QUESTIONS[0].options));
-  }, []);
 
   const question = PRACTICE_QUESTIONS[index];
   const answered = selected !== null;
@@ -326,7 +308,7 @@ function PracticeGame() {
 
   if (finished) {
     return (
-      <div className="soft-card rounded-[2rem] p-6 sm:p-10">
+      <div className="rounded-2xl border border-[var(--border)] bg-white/60 p-6 sm:p-10">
         <SectionLabel>Result</SectionLabel>
         <h3 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           You got {score}/{PRACTICE_QUESTIONS.length}
@@ -341,7 +323,7 @@ function PracticeGame() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
             href="#booking"
-            className="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[var(--accent-deep)]"
+            className="inline-flex items-center justify-center rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition hover:bg-[var(--accent-deep)]"
           >
             Book your lesson
           </a>
@@ -359,7 +341,7 @@ function PracticeGame() {
   }
 
   return (
-    <div className="soft-card rounded-[2rem] p-6 sm:p-10">
+    <div className="rounded-2xl border border-[var(--border)] bg-white/60 p-6 sm:p-10">
       <div className="flex items-center justify-between gap-4">
         <p className="text-sm text-[var(--foreground-muted)]">
           Question {index + 1} / {PRACTICE_QUESTIONS.length}
@@ -375,7 +357,7 @@ function PracticeGame() {
         />
       </div>
 
-      <h3 className="mt-8 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+      <h3 className="mt-8 font-[family-name:var(--font-display)] text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
         {question.prompt}
       </h3>
 
@@ -391,7 +373,7 @@ function PracticeGame() {
               type="button"
               onClick={() => choose(optionIndex)}
               disabled={answered}
-              className={`rounded-2xl border px-4 py-4 text-left text-base font-medium transition sm:px-5 ${
+              className={`rounded-xl border px-4 py-4 text-left text-base font-medium transition sm:px-5 ${
                 showCorrect
                   ? "border-accent/40 bg-[var(--accent-soft)] text-accent"
                   : showWrong
@@ -416,7 +398,7 @@ function PracticeGame() {
           <button
             type="button"
             onClick={next}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-deep)]"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition hover:bg-[var(--accent-deep)]"
           >
             {index >= PRACTICE_QUESTIONS.length - 1 ? "See results" : "Next"}
             <ArrowRight className="h-4 w-4" aria-hidden />
@@ -442,7 +424,7 @@ function FaqAccordion() {
               onClick={() => setOpenIndex(isOpen ? null : index)}
               className="flex w-full items-center justify-between gap-4 py-5 text-left sm:py-6"
             >
-              <span className="font-[family-name:var(--font-display)] text-lg font-semibold text-foreground sm:text-xl">
+              <span className="font-[family-name:var(--font-display)] text-xl font-medium text-foreground sm:text-2xl">
                 {item.question}
               </span>
               <ChevronDown
@@ -470,493 +452,488 @@ function FaqAccordion() {
   );
 }
 
+const ABOUT_PRINCIPLES = [
+  {
+    title: "Built around how you learn",
+    body: "Educational psychology informs every lesson, so practice sticks.",
+  },
+  {
+    title: "Conversation that feels real",
+    body: "Speak from minute one; grammar shows up when it helps you.",
+  },
+  {
+    title: "From A1 to C1",
+    body: "Clear CEFR goals so you always know what “next level” means.",
+  },
+] as const;
+
+const PRIMARY_BTN =
+  "group inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background transition hover:bg-[var(--accent-deep)]";
+
+function Section({
+  id,
+  index,
+  label,
+  title,
+  intro,
+  children,
+}: {
+  id: string;
+  index: string;
+  label: string;
+  title: React.ReactNode;
+  intro?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className="scroll-mt-20 px-4 sm:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 border-t border-[var(--border)] py-20 sm:py-28 lg:grid-cols-[200px_1fr] lg:gap-16">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--foreground-muted)]">
+          <span className="text-accent">{index}</span>
+          <span className="mx-2 text-[var(--border)]">/</span>
+          {label}
+        </p>
+        <div className="min-w-0">
+          <h2 className="max-w-3xl font-[family-name:var(--font-display)] text-4xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            {title}
+          </h2>
+          {intro && (
+            <div className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--foreground-secondary)]">
+              {intro}
+            </div>
+          )}
+          <div className="mt-14">{children}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <div className="organic-wash relative flex min-h-full flex-col overflow-x-hidden text-foreground">
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
-        <div className="animate-float absolute -left-40 -top-32 h-[520px] w-[520px] rounded-full bg-[var(--blush)]/40 blur-[100px]" />
-        <div className="animate-float-delayed absolute -right-32 top-[30%] h-[460px] w-[460px] rounded-full bg-[var(--accent-soft)]/80 blur-[110px]" />
-        <div className="animate-float absolute bottom-[6%] left-[20%] h-[380px] w-[380px] rounded-full bg-[var(--blush)]/30 blur-[90px]" />
-      </div>
-
-      <header className="fixed top-0 z-50 w-full px-4 pt-4 sm:px-8 sm:pt-5">
-        <div className="soft-card mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 overflow-hidden rounded-full px-4 sm:px-5">
+      <header className="fixed top-0 z-50 w-full border-b border-[var(--border)] bg-background/80 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8">
           <a
             href="#top"
-            className="min-w-0 shrink truncate font-[family-name:var(--font-display)] text-sm font-semibold tracking-tight text-foreground sm:text-base"
+            className="min-w-0 shrink truncate font-[family-name:var(--font-display)] text-lg font-medium tracking-tight text-foreground"
           >
-            Spanish with <span className="text-accent">Mónica</span>
+            Spanish with <span className="italic text-accent">Mónica</span>
           </a>
 
-          <nav className="hidden items-center gap-3 md:flex lg:gap-5 xl:gap-7" aria-label="Primary">
-            {NAV_LINKS.map((link) => (
+          <nav className="hidden items-center gap-5 md:flex lg:gap-8" aria-label="Primary">
+            {NAV_LINKS.filter((l) => l.href !== "#booking").map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="whitespace-nowrap text-sm font-medium text-[var(--foreground-secondary)] transition-colors hover:text-accent"
+                className="whitespace-nowrap text-sm text-[var(--foreground-secondary)] transition-colors hover:text-foreground"
               >
                 {link.label}
               </a>
             ))}
             <a
               href="#booking"
-              className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--accent-deep)]"
+              className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-foreground px-5 py-2 text-sm font-semibold text-background transition hover:bg-[var(--accent-deep)]"
             >
-              Book your lesson
+              Book a lesson
             </a>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2 md:hidden">
-            <button
-              type="button"
-              className="inline-flex items-center justify-center rounded-full p-2 text-foreground"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((v) => !v)}
-            >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="inline-flex items-center justify-center p-2 text-foreground md:hidden"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
 
         {mobileOpen && (
-          <div className="soft-card mx-auto mt-2 max-w-7xl rounded-[1.75rem] px-4 py-4 md:hidden">
-            <nav className="flex flex-col gap-1" aria-label="Mobile">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-3 py-3 text-sm font-medium text-[var(--foreground-secondary)] hover:bg-[var(--accent-soft)] hover:text-accent"
-                >
-                  {link.label}
-                </a>
-              ))}
+          <nav
+            className="flex flex-col border-t border-[var(--border)] px-4 py-3 md:hidden"
+            aria-label="Mobile"
+          >
+            {NAV_LINKS.map((link) => (
               <a
-                href="#booking"
+                key={link.href}
+                href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center rounded-full bg-accent px-4 py-3 text-sm font-semibold text-white"
+                className="border-b border-[var(--border)] py-3.5 font-[family-name:var(--font-display)] text-xl text-foreground last:border-b-0"
               >
-                Book your lesson
+                {link.label}
               </a>
-            </nav>
-          </div>
+            ))}
+          </nav>
         )}
       </header>
 
       <main id="top" className="flex-1">
-        <section className="relative min-h-[100svh] overflow-hidden">
-          <Image
-            src={`${BASE_PATH}/monica.jpg`}
-            alt="Mónica on a mountain bridge, Spanish teacher and psychologist"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[center_22%] sm:object-[center_18%]"
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-[#f6f2eb] via-[#f6f2eb]/88 to-[#f6f2eb]/25 sm:via-[#f6f2eb]/78 sm:to-transparent"
-            aria-hidden
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#f6f2eb]/90 via-transparent to-[#f6f2eb]/40 sm:from-[#f6f2eb]/70 sm:to-transparent" aria-hidden />
-
-          <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-end px-4 pb-16 pt-28 sm:justify-center sm:px-8 sm:pb-24 sm:pt-32">
-            <div className="max-w-xl">
-              <p className="animate-fade-up font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-                Spanish with <span className="text-accent">Mónica</span>
-              </p>
-              <h1 className="animate-fade-up-delay-1 mt-4 font-[family-name:var(--font-display)] text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                Learn Spanish.{" "}
-                <span className="gradient-text">Live it.</span>
-              </h1>
-              <p className="animate-fade-up-delay-2 mt-5 max-w-md text-base leading-relaxed text-[var(--foreground-secondary)] sm:text-lg">
-                ¡Hola! I&apos;m Mónica, psychologist, Spanish teacher, and lifelong
-                learner. Personalized lessons that feel natural, from A1 to C1.
-              </p>
-              <div className="animate-fade-up-delay-3 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a
-                  href="#booking"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--accent-deep)]"
-                >
-                  Book your lesson
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </a>
-                <a
-                  href="#about"
-                  className="inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-white/70 px-6 py-3.5 text-sm font-semibold text-foreground backdrop-blur-sm transition hover:border-accent/40"
-                >
-                  Meet Mónica
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-[var(--border)] px-4 py-10 sm:px-8">
-          <ul className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-x-10">
-            {TRUST_BADGES.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="flex items-center gap-3 text-sm font-medium text-[var(--foreground-secondary)]"
+        <section className="relative px-4 pb-20 pt-36 sm:px-8 sm:pb-28 sm:pt-48">
+          <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+            <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.28em] text-accent">
+              Online Spanish lessons · A1 – C1
+            </p>
+            <h1 className="animate-fade-up-delay-1 mt-8 font-[family-name:var(--font-display)] text-6xl font-medium leading-[0.98] tracking-tight text-foreground sm:text-7xl lg:text-8xl">
+              Learn Spanish.
+              <br />
+              <span className="italic text-accent">Live it.</span>
+            </h1>
+            <p className="animate-fade-up-delay-2 mt-8 max-w-xl text-lg leading-relaxed text-[var(--foreground-secondary)] sm:text-xl">
+              ¡Hola! I&apos;m Mónica, psychologist, Spanish teacher, and lifelong
+              learner. Personal 1-on-1 lessons that feel natural and connected to real
+              life.
+            </p>
+            <div className="animate-fade-up-delay-3 mt-10 flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
+              <a href="#booking" className={`${PRIMARY_BTN} px-8 py-4`}>
+                Book your lesson
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+              </a>
+              <a
+                href="#practice"
+                className="text-sm font-semibold text-foreground underline decoration-[var(--border)] decoration-2 underline-offset-8 transition hover:decoration-accent"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-soft)] text-accent">
-                  <Icon className="h-4 w-4" aria-hidden />
-                </span>
-                {label}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="booking" className="scroll-mt-24 px-4 pb-28 sm:px-8 sm:pb-32">
-          <div className="mx-auto max-w-5xl">
-            <SectionLabel>Book a lesson</SectionLabel>
-            <h2 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              Pick a time. Start speaking.
-            </h2>
-            <p className="mt-5 max-w-2xl text-lg text-[var(--foreground-secondary)]">
-              Choose a slot below. You’ll get a Google Calendar invite and Google Meet
-              link automatically.
-            </p>
-            <p className="mt-4 max-w-2xl rounded-2xl border border-[var(--border)] bg-white/60 px-4 py-3 text-sm leading-relaxed text-[var(--foreground-secondary)]">
-              After you book, I&apos;ll confirm on WhatsApp. Payment is by transfer or
-              in person. Nothing is charged online.
-            </p>
-
-            <div className="soft-card mt-10 overflow-visible rounded-[2rem] p-2 sm:p-3">
-              <div className="w-full overflow-visible rounded-[1.5rem] bg-white">
-                <CalBooking />
-              </div>
+                Try the free level quiz
+              </a>
             </div>
           </div>
+
+          <dl className="animate-fade-up-delay-3 mx-auto mt-24 grid max-w-4xl grid-cols-2 border-y border-[var(--border)] sm:grid-cols-4">
+            {[
+              { k: "Format", v: "1-on-1 online" },
+              { k: "Length", v: "60 minutes" },
+              { k: "Levels", v: "A1 to C1" },
+              { k: "From", v: "$300 MXN" },
+            ].map(({ k, v }, i) => (
+              <div
+                key={k}
+                className={`px-4 py-6 text-center ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t sm:border-t-0" : ""} ${i === 2 ? "sm:border-l" : ""} border-[var(--border)]`}
+              >
+                <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--foreground-muted)]">
+                  {k}
+                </dt>
+                <dd className="mt-2 font-[family-name:var(--font-display)] text-xl text-foreground sm:text-2xl">
+                  {v}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <section id="about" className="scroll-mt-24 px-4 py-16 sm:px-8 sm:py-24">
-          <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-            <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-[2rem] lg:mx-0">
-              <Image
-                src={`${BASE_PATH}/monica.jpg`}
-                alt="Mónica smiling outdoors"
-                fill
-                sizes="(max-width: 1024px) 90vw, 380px"
-                className="scale-130 object-cover object-[center_20%]"
-              />
-            </div>
-            <div>
-              <SectionLabel>About me</SectionLabel>
-              <h2 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                Spanish, naturally.
-              </h2>
-              <p className="mt-3 text-lg font-medium text-accent">
-                Psychologist. Spanish teacher. Lifelong learner.
+        <Section
+          id="booking"
+          index="01"
+          label="Book"
+          title={
+            <>
+              Pick a time. <span className="italic text-accent">Start speaking.</span>
+            </>
+          }
+          intro={
+            <>
+              <p>
+                Choose a slot below. You’ll get a Google Calendar invite and Google Meet
+                link automatically.
               </p>
-              <p className="mt-6 text-lg leading-relaxed text-[var(--foreground-secondary)]">
+              <p className="mt-4 border-l-2 border-accent pl-4 text-base text-[var(--foreground-muted)]">
+                After you book, I&apos;ll confirm on WhatsApp. Payment is by transfer or in
+                person. Nothing is charged online.
+              </p>
+            </>
+          }
+        >
+          <div className="overflow-visible rounded-2xl border border-[var(--border)] bg-white p-1 sm:p-2">
+            <CalBooking />
+          </div>
+        </Section>
+
+        <Section
+          id="about"
+          index="02"
+          label="About"
+          title={
+            <>
+              Spanish, <span className="italic text-accent">naturally.</span>
+            </>
+          }
+          intro={
+            <>
+              <p>
                 ¡Hola! I&apos;m Mónica. I create personalized Spanish lessons that feel
                 natural, practical, and connected to real life, whether you&apos;re beginning
                 your journey or looking to speak with more confidence and ease.
               </p>
-              <p className="mt-4 text-lg leading-relaxed text-[var(--foreground-secondary)]">
+              <p className="mt-4">
                 With a background in educational psychology and learning processes, I
-                design lessons around the way you learn best. Language is more than
-                grammar. It&apos;s a way of connecting, exploring, and experiencing the world.
+                design lessons around the way you learn best, so what you practice
+                actually sticks.
               </p>
+            </>
+          }
+        >
+          <figure className="max-w-3xl border-l-2 border-accent pl-6 sm:pl-10">
+            <blockquote className="font-[family-name:var(--font-display)] text-2xl italic leading-snug text-foreground sm:text-3xl">
+              “Language is more than grammar. It&apos;s a way of connecting, exploring, and
+              experiencing the world.”
+            </blockquote>
+            <figcaption className="mt-5 text-sm text-[var(--foreground-muted)]">
+              Mónica Ramírez · Psychologist &amp; Spanish teacher
+            </figcaption>
+          </figure>
 
-              <ul className="mt-10 space-y-4">
-                {[
-                  {
-                    icon: Heart,
-                    title: "Built around how you learn",
-                    body: "Educational psychology informs every lesson, so practice sticks.",
-                  },
-                  {
-                    icon: MessageCircle,
-                    title: "Conversation that feels real",
-                    body: "Speak from minute one; grammar shows up when it helps you.",
-                  },
-                  {
-                    icon: Sparkles,
-                    title: "From A1 to C1",
-                    body: "Clear CEFR goals so you always know what “next level” means.",
-                  },
-                ].map(({ icon: Icon, title, body }) => (
-                  <li key={title} className="flex gap-4">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-accent">
-                      <Icon className="h-4 w-4" aria-hidden />
-                    </span>
-                    <div>
-                      <p className="font-semibold text-foreground">{title}</p>
-                      <p className="mt-1 text-sm text-[var(--foreground-muted)]">{body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <dl className="mt-16 grid border-t border-[var(--border)] sm:grid-cols-3">
+            {ABOUT_PRINCIPLES.map(({ title, body }, i) => (
+              <div
+                key={title}
+                className={`border-b border-[var(--border)] py-6 sm:border-b-0 sm:py-8 ${
+                  i > 0 ? "sm:border-l sm:pl-8" : ""
+                } ${i < 2 ? "sm:pr-8" : ""}`}
+              >
+                <dt className="font-semibold text-foreground">{title}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+                  {body}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section
+          id="how"
+          index="03"
+          label="Lessons"
+          title="What an hour with me looks like."
+          intro="Simple, personal, and focused on speaking, so Spanish becomes something you live, not only study."
+        >
+          <ol className="grid gap-10 sm:grid-cols-3 sm:gap-8">
+            {LESSON_STEPS.map((item) => (
+              <li key={item.step} className="border-t border-foreground pt-6">
+                <p className="font-[family-name:var(--font-display)] text-5xl font-light italic text-accent">
+                  {item.step}
+                </p>
+                <h3 className="mt-6 text-lg font-semibold text-foreground">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--foreground-secondary)] sm:text-base">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section
+          id="levels"
+          index="04"
+          label="Levels"
+          title="Official CEFR path. A1 to C1."
+          intro="CEFR stands for the Common European Framework of Reference for Languages, the same scale used by schools, employers, and official exams worldwide, turned into practical 1-on-1 lessons."
+        >
+          <ol className="border-t border-[var(--border)]">
+            {CEFR_LEVELS.map((level) => (
+              <li
+                key={level.code}
+                className="group grid grid-cols-[4.5rem_1fr] gap-x-6 gap-y-1 border-b border-[var(--border)] py-6 transition-colors hover:bg-white/50 sm:grid-cols-[6rem_14rem_1fr] sm:items-baseline sm:py-8"
+              >
+                <p className="row-span-2 font-[family-name:var(--font-display)] text-4xl font-medium text-accent sm:row-span-1 sm:text-5xl">
+                  {level.code}
+                </p>
+                <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground">
+                  {level.name}
+                </h3>
+                <p className="text-sm leading-relaxed text-[var(--foreground-secondary)] sm:text-base">
+                  {level.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section
+          id="practice"
+          index="05"
+          label="Practice"
+          title="Try a few level-based questions."
+          intro="Five quick choices from A1 to B1. No account needed, just a taste of the Spanish I teach in real lessons."
+        >
+          <div className="max-w-3xl">
+            <PracticeGame />
           </div>
-        </section>
+        </Section>
 
-        <section id="how" className="scroll-mt-24 px-4 py-16 sm:px-8 sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <SectionLabel>How lessons work</SectionLabel>
-            <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              What an hour with me looks like.
-            </h2>
-            <p className="mt-5 max-w-2xl text-lg text-[var(--foreground-secondary)]">
-              Simple, personal, and focused on speaking, so Spanish becomes something you
-              live, not only study.
-            </p>
-
-            <ol className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
-              {LESSON_STEPS.map((item) => (
-                <li key={item.step}>
-                  <p className="font-[family-name:var(--font-display)] text-4xl font-semibold text-accent/40">
-                    {item.step}
-                  </p>
-                  <h3 className="mt-3 text-xl font-semibold text-foreground">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--foreground-secondary)] sm:text-base">
-                    {item.body}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section id="levels" className="scroll-mt-24 px-4 py-24 sm:px-8 sm:py-32">
-          <div className="mx-auto max-w-7xl">
-            <SectionLabel>Levels</SectionLabel>
-            <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              Official CEFR path. A1 to C1.
-            </h2>
-            <p className="mt-5 max-w-2xl text-lg text-[var(--foreground-secondary)]">
-              CEFR stands for the Common European Framework of Reference for Languages,
-              the same scale used by schools, employers, and official exams worldwide,
-              turned into practical 1-on-1 lessons.
-            </p>
-
-            <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {CEFR_LEVELS.map((level) => (
-                <div
-                  key={level.code}
-                  className="soft-card rounded-[1.75rem] p-5 sm:p-6"
-                >
-                  <p className="font-[family-name:var(--font-display)] text-2xl font-semibold text-accent">
-                    {level.code}
-                  </p>
-                  <h3 className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
-                    {level.name}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--foreground-secondary)]">
-                    {level.body}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="practice" className="scroll-mt-24 px-4 py-24 sm:px-8 sm:py-32">
-          <div className="mx-auto max-w-3xl">
-            <SectionLabel>Practice</SectionLabel>
-            <h2 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              Try a few level-based questions.
-            </h2>
-            <p className="mt-5 text-lg text-[var(--foreground-secondary)]">
-              Five quick choices from A1 to B1. No account needed, just a taste of the Spanish
-              I teach in real lessons.
-            </p>
-            <div className="mt-12">
-              <PracticeGame />
-            </div>
-          </div>
-        </section>
-
-        <section id="packages" className="scroll-mt-24 px-4 py-24 sm:px-8 sm:py-32">
-          <div className="mx-auto max-w-7xl">
-            <SectionLabel>Packages</SectionLabel>
-            <h2 className="mt-4 max-w-2xl font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              Simple pricing. Clear next steps.
-            </h2>
-            <p className="mt-5 max-w-2xl text-lg text-[var(--foreground-secondary)]">
-              Book one lesson anytime, or save with a pack of five or ten. Prices in Mexican
-              pesos.
-            </p>
-
-            <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {PACKAGES.map((pkg) => (
-                <article
-                  key={pkg.name}
-                  className={`flex flex-col rounded-[2rem] border p-6 sm:p-8 ${
-                    pkg.highlighted
-                      ? "border-accent/30 bg-accent text-white shadow-lg shadow-accent/15"
-                      : "soft-card"
-                  }`}
-                >
-                  <div className="mb-4 min-h-[1.75rem]">
-                    {pkg.highlighted && (
-                      <span className="inline-flex w-fit rounded-full bg-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
-                        Best value
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className={`flex items-center gap-2 text-sm ${
-                      pkg.highlighted ? "text-white/75" : "text-[var(--foreground-muted)]"
-                    }`}
-                  >
-                    <Clock className="h-4 w-4" aria-hidden />
-                    {pkg.duration}
-                  </div>
-                  <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold">
+        <Section
+          id="packages"
+          index="06"
+          label="Packages"
+          title="Simple pricing. Clear next steps."
+          intro="Book one lesson anytime, or save with a pack of five or ten. Prices in Mexican pesos."
+        >
+          <div className="grid overflow-hidden rounded-2xl border border-[var(--border)] lg:grid-cols-3">
+            {PACKAGES.map((pkg, i) => (
+              <article
+                key={pkg.name}
+                className={`flex flex-col p-7 sm:p-9 ${
+                  i > 0 ? "border-t border-[var(--border)] lg:border-l lg:border-t-0" : ""
+                } ${pkg.highlighted ? "bg-[var(--accent-deep)] text-white" : "bg-white/50"}`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-[family-name:var(--font-display)] text-2xl font-medium">
                     {pkg.name}
                   </h3>
-                  <p className="mt-4 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
-                    {pkg.price}
-                    <span
-                      className={`ml-2 text-base font-medium ${
-                        pkg.highlighted ? "text-white/75" : "text-[var(--foreground-muted)]"
-                      }`}
-                    >
-                      MXN
+                  {pkg.highlighted && (
+                    <span className="rounded-full border border-white/30 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em]">
+                      Best value
                     </span>
-                  </p>
-                  <p
-                    className={`mt-1 text-sm ${
+                  )}
+                </div>
+                <p
+                  className={`mt-1 text-sm ${
+                    pkg.highlighted ? "text-white/70" : "text-[var(--foreground-muted)]"
+                  }`}
+                >
+                  {pkg.duration}
+                </p>
+                <p className="mt-8 font-[family-name:var(--font-display)] text-5xl font-medium tracking-tight">
+                  {pkg.price}
+                  <span
+                    className={`ml-2 font-sans text-sm font-medium ${
                       pkg.highlighted ? "text-white/70" : "text-[var(--foreground-muted)]"
                     }`}
                   >
-                    {pkg.priceNote}
-                  </p>
-                  <p
-                    className={`mt-4 flex-1 text-sm leading-relaxed ${
-                      pkg.highlighted ? "text-white/80" : "text-[var(--foreground-secondary)]"
-                    }`}
-                  >
-                    {pkg.description}
-                  </p>
-                  <ul className="mt-6 space-y-2.5">
-                    {pkg.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className={`flex items-start gap-2 text-sm ${
-                          pkg.highlighted ? "text-white/90" : "text-foreground"
+                    MXN
+                  </span>
+                </p>
+                <p
+                  className={`mt-2 text-sm ${
+                    pkg.highlighted ? "text-white/70" : "text-[var(--foreground-muted)]"
+                  }`}
+                >
+                  {pkg.priceNote}
+                </p>
+                <p
+                  className={`mt-6 flex-1 text-sm leading-relaxed ${
+                    pkg.highlighted ? "text-white/85" : "text-[var(--foreground-secondary)]"
+                  }`}
+                >
+                  {pkg.description}
+                </p>
+                <ul
+                  className={`mt-6 space-y-2.5 border-t pt-6 ${
+                    pkg.highlighted ? "border-white/20" : "border-[var(--border)]"
+                  }`}
+                >
+                  {pkg.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5 text-sm">
+                      <Check
+                        className={`mt-0.5 h-4 w-4 shrink-0 ${
+                          pkg.highlighted ? "text-[var(--blush)]" : "text-accent"
                         }`}
-                      >
-                        <Check
-                          className={`mt-0.5 h-4 w-4 shrink-0 ${
-                            pkg.highlighted ? "text-white" : "text-accent"
-                          }`}
-                          aria-hidden
-                        />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href="#booking"
-                    className={`mt-8 inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold transition ${
-                      pkg.highlighted
-                        ? "bg-white text-accent hover:bg-[var(--accent-soft)]"
-                        : "bg-accent text-white hover:bg-[var(--accent-deep)]"
-                    }`}
-                  >
-                    {pkg.cta}
-                  </a>
-                  {pkg.ctaNote && (
-                    <p
-                      className={`mt-3 text-center text-xs leading-relaxed ${
-                        pkg.highlighted ? "text-white/70" : "text-[var(--foreground-muted)]"
-                      }`}
-                    >
-                      {pkg.ctaNote}
-                    </p>
-                  )}
-                </article>
-              ))}
-            </div>
+                        aria-hidden
+                      />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#booking"
+                  className={`mt-8 inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold transition ${
+                    pkg.highlighted
+                      ? "bg-white text-[var(--accent-deep)] hover:bg-[var(--accent-soft)]"
+                      : "border border-foreground text-foreground hover:bg-foreground hover:text-background"
+                  }`}
+                >
+                  {pkg.cta}
+                </a>
+              </article>
+            ))}
           </div>
-        </section>
+        </Section>
 
-        <section id="faq" className="scroll-mt-24 px-4 py-16 sm:px-8 sm:py-24">
-          <div className="mx-auto max-w-3xl">
-            <SectionLabel>FAQ</SectionLabel>
-            <h2 className="mt-4 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              Quick answers.
-            </h2>
-            <div className="mt-10">
-              <FaqAccordion />
-            </div>
+        <Section id="faq" index="07" label="FAQ" title="Quick answers.">
+          <div className="max-w-3xl">
+            <FaqAccordion />
+          </div>
+        </Section>
+
+        <section className="px-4 sm:px-8">
+          <div className="mx-auto max-w-7xl border-t border-[var(--border)] py-24 text-center sm:py-32">
+            <p className="font-[family-name:var(--font-display)] text-5xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-7xl">
+              ¿Empezamos?
+            </p>
+            <p className="mx-auto mt-5 max-w-md text-lg text-[var(--foreground-secondary)]">
+              Your first conversation in Spanish is one booking away.
+            </p>
+            <a href="#booking" className={`${PRIMARY_BTN} mt-10 px-8 py-4`}>
+              Book your lesson
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </a>
           </div>
         </section>
       </main>
 
       {/* Sticky mobile booking bar */}
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--border)] bg-background/95 px-4 py-3 backdrop-blur-md md:hidden">
-        <a
-          href="#booking"
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-semibold text-white shadow-sm"
-        >
+        <a href="#booking" className={`${PRIMARY_BTN} w-full`}>
           Book your lesson
           <ArrowRight className="h-4 w-4" aria-hidden />
         </a>
       </div>
 
-      <footer className="border-t border-[var(--border)] px-4 py-14 pb-28 sm:px-8 md:pb-14">
-        <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:flex-row lg:justify-between">
+      <footer className="bg-foreground px-4 py-16 pb-28 text-background sm:px-8 md:pb-16">
+        <div className="mx-auto flex max-w-7xl flex-col gap-12 lg:flex-row lg:justify-between">
           <div>
-            <p className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground">
-              Spanish with <span className="text-accent">Mónica</span>
+            <p className="font-[family-name:var(--font-display)] text-2xl font-medium">
+              Spanish with <span className="italic text-[var(--blush)]">Mónica</span>
             </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--foreground-muted)]">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-background/60">
               Personalized Spanish with Mónica, psychologist, teacher, and lifelong learner.
               Lessons that feel natural, from A1 to C1.
             </p>
-            <div className="mt-5 flex flex-col gap-3">
-              <a
-                href="mailto:hola@spanishwithmonica.com"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[var(--foreground-secondary)] transition hover:text-accent"
-              >
-                <Mail className="h-4 w-4" aria-hidden />
-                psi.monicaramirezp@gmail.com
-              </a>
-              <a
-                href="tel:+529511451717"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[var(--foreground-secondary)] transition hover:text-accent"
-              >
-                <Phone className="h-4 w-4" aria-hidden />
-                +52 951 145 1717
-              </a>
-            </div>
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--foreground-muted)]">
-              Quick links
-            </p>
-            <ul className="mt-4 space-y-2">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-[var(--foreground-secondary)] hover:text-accent"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-              <li>
+          <div className="flex flex-col gap-10 sm:flex-row sm:gap-20">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-background/50">
+                Contact
+              </p>
+              <div className="mt-4 flex flex-col gap-3">
                 <a
-                  href="#booking"
-                  className="text-sm text-[var(--foreground-secondary)] hover:text-accent"
+                  href="mailto:monica@spanishteacher.mx"
+                  className="inline-flex items-center gap-2 text-sm text-background/85 transition hover:text-background"
                 >
-                  Book your lesson
+                  <Mail className="h-4 w-4" aria-hidden />
+                  monica@spanishteacher.mx
                 </a>
-              </li>
-            </ul>
+                <a
+                  href="tel:+529511451717"
+                  className="inline-flex items-center gap-2 text-sm text-background/85 transition hover:text-background"
+                >
+                  <Phone className="h-4 w-4" aria-hidden />
+                  +52 951 145 1717
+                </a>
+              </div>
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-background/50">
+                Explore
+              </p>
+              <ul className="mt-4 grid grid-cols-2 gap-x-10 gap-y-2">
+                {NAV_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      className="text-sm text-background/85 transition hover:text-background"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-        <p className="mx-auto mt-12 max-w-7xl text-xs text-[var(--foreground-muted)]">
+        <p className="mx-auto mt-14 max-w-7xl border-t border-background/15 pt-6 text-xs text-background/50">
           © {new Date().getFullYear()} Spanish with Mónica. All rights reserved.
         </p>
       </footer>
