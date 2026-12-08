@@ -147,7 +147,7 @@ const PACKAGES = [
   {
     name: "Single Lesson",
     duration: "60 min",
-    price: "$390",
+    price: "$500",
     priceNote: "MXN per lesson",
     description:
       "One private 1-on-1 Spanish lesson aligned to your CEFR level: speaking, listening, grammar, and vocabulary that move you forward.",
@@ -163,12 +163,12 @@ const PACKAGES = [
   {
     name: "5-Lesson Pack",
     duration: "5 × 60 min",
-    price: "$350",
-    priceNote: "MXN per lesson · $1,750 total",
+    price: "$400",
+    priceNote: "MXN per lesson · $2,000 total",
     description:
       "Five private lessons at a lower per-lesson rate, ideal for steady progress through your current CEFR level.",
     features: [
-      "Save $40 per lesson vs single",
+      "Save $100 per lesson vs single",
       "Progress tracking by level",
       "Materials matched to your CEFR goals",
     ],
@@ -179,12 +179,12 @@ const PACKAGES = [
   {
     name: "10-Lesson Pack",
     duration: "10 × 60 min",
-    price: "$300",
-    priceNote: "MXN per lesson · $3,000 total",
+    price: "$350",
+    priceNote: "MXN per lesson · $3,500 total",
     description:
       "Ten private lessons at the best per-lesson rate, best for committed learners building real momentum.",
     features: [
-      "Save $90 per lesson vs single",
+      "Save $150 per lesson vs single",
       "Progress tracking by level",
       "Materials matched to your CEFR goals",
     ],
@@ -606,7 +606,7 @@ export default function Home() {
               { k: "Format", v: "1-on-1 online" },
               { k: "Length", v: "60 minutes" },
               { k: "Levels", v: "A1 to C1" },
-              { k: "From", v: "$300 MXN" },
+              { k: "From", v: "$350 MXN" },
             ].map(({ k, v }, i) => (
               <div
                 key={k}
