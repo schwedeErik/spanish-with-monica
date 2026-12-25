@@ -1,0 +1,18 @@
+{
+  "slug": "test-story",
+  "date": "2026-12-25",
+  "updated": "2026-12-25T21:50:04.929Z",
+  "title": "Test Story",
+  "summary": "I like this",
+  "category": "Food and drink",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "I can recomend this drink"
+    },
+    {
+      "type": "heading",
+      "text": "HHHHHH"
+    }
+  ]
+}
