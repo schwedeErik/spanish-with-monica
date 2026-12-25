@@ -6,6 +6,7 @@ import { Plus } from "lucide-react";
 import { Logo } from "../components/Logo";
 import { StoryDate } from "../components/Story";
 import { newestFirst, type Entry } from "../lib/entry";
+import { pageOf, useArrival } from "./arrival";
 import { blankDraft, draftOf, storedDraft, type Draft } from "./draft";
 import { Editor } from "./Editor";
 import { Outcome, type Done } from "./Outcome";
@@ -50,6 +51,39 @@ function SignIn({ onDone }: { onDone: () => void }) {
   );
 }
 
+const REBUILD = 15 * 60_000;
+
+function Row({ entry, onWrite }: { entry: Entry; onWrite: (draft: Draft) => void }) {
+  const { slug, title, category, date, updated } = entry;
+  const changes = storedDraft(slug);
+  // Saved long ago means it's on the site. Otherwise its page may not exist yet, so look first.
+  const [settled] = useState(() => Date.now() - Date.parse(updated) > REBUILD);
+  const state = useArrival({ slug, version: updated }, settled);
+  return (
+    <li>
+      <div>
+        <h2>{title}</h2>
+        <p>
+          {category}, <StoryDate date={date} />
+          {changes && <strong>Has changes you haven’t published</strong>}
+        </p>
+      </div>
+      <p role="status" className="soon">
+        {state === "waiting" && "On its way to the site…"}
+        {state === "slow" && "Taking longer than usual"}
+      </p>
+      {state === "there" && (
+        <a className="link" href={pageOf(slug)} aria-label={`View ${title}`}>
+          View
+        </a>
+      )}
+      <button type="button" className="link" onClick={() => onWrite(changes ?? draftOf(entry))} aria-label={`Edit ${title}`}>
+        Edit
+      </button>
+    </li>
+  );
+}
+
 function Shelf({ onWrite }: { onWrite: (draft: Draft) => void }) {
   const [entries, setEntries] = useState<Entry[]>();
   const [problem, setProblem] = useState("");
@@ -88,31 +122,9 @@ function Shelf({ onWrite }: { onWrite: (draft: Draft) => void }) {
       {entries?.length === 0 && <p>Nothing is published yet. Your first story opens the first door.</p>}
       {entries && entries.length > 0 && (
         <ul className="shelf">
-          {entries.map((entry) => {
-            const changes = storedDraft(entry.slug);
-            return (
-              <li key={entry.slug}>
-                <div>
-                  <h2>{entry.title}</h2>
-                  <p>
-                    {entry.category}, <StoryDate date={entry.date} />
-                    {changes && <strong> Has changes you haven’t published</strong>}
-                  </p>
-                </div>
-                <Link className="link" href={`/oaxaca/${entry.slug}/`} aria-label={`View ${entry.title}`}>
-                  View
-                </Link>
-                <button
-                  type="button"
-                  className="link"
-                  onClick={() => onWrite(changes ?? draftOf(entry))}
-                  aria-label={`Edit ${entry.title}`}
-                >
-                  Edit
-                </button>
-              </li>
-            );
-          })}
+          {entries.map((entry) => (
+            <Row key={entry.slug} entry={entry} onWrite={onWrite} />
+          ))}
         </ul>
       )}
     </div>
