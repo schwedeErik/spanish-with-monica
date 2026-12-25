@@ -1,0 +1,24 @@
+{
+  "slug": "my-test",
+  "date": "2026-12-25",
+  "updated": "2026-12-25T22:09:14.970Z",
+  "title": "My Test",
+  "summary": "This is a test",
+  "category": "Places",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Thsd adna lkdwnlkf w"
+    }
+  ],
+  "verdict": {
+    "answer": "go",
+    "why": ""
+  },
+  "cover": {
+    "id": "bc62de2df0571083f4c94452387df268b6860b5f",
+    "w": 900,
+    "h": 1600,
+    "alt": "Moni"
+  }
+}
