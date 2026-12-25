@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "concepts",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["design/calle/serve.py"],
+      "port": 4321
     }
   ]
 }

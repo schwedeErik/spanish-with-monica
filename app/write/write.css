@@ -1,0 +1,256 @@
+/* Mónica's writing desk. Fields use the same type sizes as the finished story. */
+.desk {
+  width: min(100% - 2.5rem, 46rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 4vw, 3rem) 9rem;
+}
+.desk h1 {
+  margin-block: 0.4em 0.35em;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+}
+.desk > .acts {
+  margin-block: 1.4rem;
+}
+.desk .lead {
+  margin-bottom: 1.4rem;
+}
+.problem {
+  color: var(--wrong);
+  font-weight: 700;
+}
+.problem:empty {
+  display: none;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.key {
+  max-width: 28rem;
+}
+.key .btn {
+  margin-top: 1.2rem;
+}
+
+/* The list of stories */
+.shelf {
+  margin-top: 2.5rem;
+}
+.shelf li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  padding-block: 1.1rem;
+  border-top: 2px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+.shelf li > div {
+  flex: 1 1 20rem;
+}
+.shelf h2 {
+  margin-bottom: 0.35rem;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.shelf strong {
+  display: block;
+  color: var(--accent);
+}
+
+/* Fields */
+.desk .field {
+  display: block;
+  margin-top: 1.8rem;
+}
+.desk .field > span,
+.desk legend {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+}
+.desk fieldset {
+  margin-top: 2.6rem;
+}
+.desk :is(textarea, .field input) {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: inherit;
+  resize: none;
+  overflow: hidden;
+}
+.desk :is(textarea, .field input):focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 0;
+  border-color: transparent;
+}
+.desk ::placeholder {
+  color: color-mix(in srgb, currentColor 66%, transparent);
+  opacity: 1;
+}
+.desk textarea.title {
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+.desk textarea.para {
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+.desk textarea.heading {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.desk textarea.spanish {
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.choice label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.choice input,
+.picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.choice label:has(:checked) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.choice label:has(:focus-visible),
+.picker label:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.picker label {
+  position: relative;
+  cursor: pointer;
+}
+.nophoto {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+.photo img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 26rem;
+  border-radius: 0.5rem;
+}
+.photo + .field {
+  margin-top: 0.9rem;
+}
+.parts {
+  display: grid;
+  gap: 1rem;
+}
+.tools {
+  display: flex;
+  align-items: center;
+}
+.tools span {
+  margin-right: auto;
+}
+.tools button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+}
+.tools button:enabled:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.tools button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.tools svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.last {
+  margin-top: 3.5rem;
+}
+.last p {
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+}
+
+/* Always in reach: is it kept, how does it look, publish */
+html:has(.publish) {
+  scroll-padding-bottom: 7rem;
+}
+.publish {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 15;
+  background: var(--bar);
+  box-shadow: 0 -0.6rem 1.6rem -0.8rem #0004;
+}
+.publish .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  max-width: 46rem;
+  padding-block: 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+}
+.publish [role="alert"] {
+  flex: 1 0 100%;
+}
+.publish [role="alert"]:not(:empty) {
+  padding-bottom: 0.6rem;
+}
+.publish .kept {
+  margin-right: auto;
+}
+main > .tale {
+  padding-bottom: 9rem;
+}
+@media (max-width: 600px) {
+  .bar .blog {
+    display: none;
+  }
+  .nophoto {
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1rem;
+  }
+  .publish .kept {
+    flex: 1 0 100%;
+    font-size: 0.95rem;
+  }
+  .publish .wrap {
+    justify-content: space-between;
+  }
+}

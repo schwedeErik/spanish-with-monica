@@ -1,0 +1,8 @@
+# How long browsers may keep files (Cloudflare reads this). These names change whenever the content does.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/blog/*
+  Cache-Control: public, max-age=31536000, immutable
+# The writing page can't be shown inside another website.
+/write/*
+  X-Frame-Options: DENY

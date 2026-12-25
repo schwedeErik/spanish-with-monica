@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local stand-in portrait, must never be published
+/public/monica-stand-in.*
+
+# photos uploaded while writing on this computer, before a story uses them
+/.blog-photos/
+
+# example stories: only on this computer, never on the website
+/content/oaxaca/example-*.json
+/public/blog/2f6aa2d19ed7063f34ae509c3267bbf1f81d64d9.jpg
+/public/blog/e2b32973b16be3a4d896393b5fa58c3fa57a9675.jpg
+
+# Cloudflare tools
+.wrangler/
+.dev.vars*
