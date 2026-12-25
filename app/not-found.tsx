@@ -10,7 +10,7 @@ export default function NotFound() {
       <main className="wrap lost">
         <div>
           <h1>Nobody’s home</h1>
-          <p className="lead">There’s nothing at this address. If a story was only just published, try again in two minutes.</p>
+          <p className="lead">There’s nothing at this address. If a story was only just published, try again in a few minutes.</p>
           <div className="acts">
             <Go to="oaxaca" className="btn">
               Read about Oaxaca

@@ -35,7 +35,7 @@ const setups = {
     count: () => { try { return readdirSync(path.join(root, "public/blog")).length; } catch { return 0; } },
   },
   "GitHub worker": {
-    call: (r, env = {}) => worker.fetch(r, { BLOG_PASSWORD: env.password ?? PASSWORD, GITHUB_TOKEN: "token", REPO: "o/r", BRANCH: "main", ASSETS: { fetch: async (q) => new Response(`file ${new URL(q.url).pathname}`) }, GITHUB_API: api, LOGIN_LIMIT: { limit: async () => ({ success: env.mayTry ? await env.mayTry() : true }) } }),
+    call: (r, env = {}) => worker.fetch(r, { BLOG_PASSWORD: env.password ?? PASSWORD, GITHUB_TOKEN: "token", REPO: "o/r", BRANCH: "main", ASSETS: { fetch: async (url) => new Response(`file ${url.pathname}`) }, GITHUB_API: api, LOGIN_LIMIT: { limit: async () => ({ success: env.mayTry ? await env.mayTry() : true }) } }),
     has: (p) => github.state.files.has(p),
     read: (p) => github.state.blobs.get(github.state.files.get(p)),
     count: () => [...github.state.files.keys()].filter((p) => p.startsWith("public/blog/")).length,
@@ -119,9 +119,10 @@ test("GitHub: a push at the same moment is retried", async () => {
   assert.deepEqual([...github.state.tokens], ["Bearer token"]);
 });
 
-test("GitHub worker: other addresses are files, and missing keys are named", async () => {
+test("GitHub worker: a missing file is never kept, and missing keys are named", async () => {
   const { call } = setups["GitHub worker"];
-  assert.equal(await (await call(new Request(`${SITE}/oaxaca/`))).text(), "file /oaxaca/");
+  const missing = await call(new Request(`${SITE}/blog/x.jpg`));
+  assert.deepEqual([missing.status, await missing.text(), missing.headers.get("cache-control")], [404, "file /404/", "no-store"]);
   const bare = await worker.fetch(new Request(`${SITE}/api/blog/entries/`), { BLOG_PASSWORD: PASSWORD, REPO: "o/r", BRANCH: "main" });
   assert.deepEqual([bare.status, /GitHub key/.test((await bare.json()).error)], [503, true]);
 });

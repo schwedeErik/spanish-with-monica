@@ -6,7 +6,7 @@ import { Plus } from "lucide-react";
 import { Logo } from "../components/Logo";
 import { StoryDate } from "../components/Story";
 import { newestFirst, type Entry } from "../lib/entry";
-import { pageOf, useArrival } from "./arrival";
+import { pageOf, REBUILD, storiesLeaving, useArrival } from "./arrival";
 import { blankDraft, draftOf, storedDraft, type Draft } from "./draft";
 import { Editor } from "./Editor";
 import { Outcome, type Done } from "./Outcome";
@@ -51,8 +51,6 @@ function SignIn({ onDone }: { onDone: () => void }) {
   );
 }
 
-const REBUILD = 15 * 60_000;
-
 function Row({ entry, onWrite }: { entry: Entry; onWrite: (draft: Draft) => void }) {
   const { slug, title, category, date, updated } = entry;
   const changes = storedDraft(slug);
@@ -84,10 +82,28 @@ function Row({ entry, onWrite }: { entry: Entry; onWrite: (draft: Draft) => void
   );
 }
 
+/** Taken down here, but visitors see it until the site is rebuilt. */
+function LeavingRow({ slug, title }: { slug: string; title: string }) {
+  const state = useArrival({ slug });
+  return (
+    <li>
+      <div>
+        <h2>{title}</h2>
+        <p>You took this story down</p>
+      </div>
+      <p role="status">
+        {{ waiting: "Still on the site for a moment…", there: "Gone from the site", slow: "Taking longer than usual" }[state]}
+      </p>
+    </li>
+  );
+}
+
 function Shelf({ onWrite }: { onWrite: (draft: Draft) => void }) {
   const [entries, setEntries] = useState<Entry[]>();
   const [problem, setProblem] = useState("");
   const [started] = useState(() => storedDraft());
+  const [taken] = useState(storiesLeaving);
+  const leaving = entries ? taken.filter((t) => !entries.some((e) => e.slug === t.slug)) : [];
 
   useEffect(() => {
     let gone = false;
@@ -120,10 +136,13 @@ function Shelf({ onWrite }: { onWrite: (draft: Draft) => void }) {
       </p>
       {!entries && !problem && <p>Fetching your stories…</p>}
       {entries?.length === 0 && <p>Nothing is published yet. Your first story opens the first door.</p>}
-      {entries && entries.length > 0 && (
+      {entries && entries.length + leaving.length > 0 && (
         <ul className="shelf">
           {entries.map((entry) => (
             <Row key={entry.slug} entry={entry} onWrite={onWrite} />
+          ))}
+          {leaving.map(({ slug, title }) => (
+            <LeavingRow key={slug} slug={slug} title={title} />
           ))}
         </ul>
       )}

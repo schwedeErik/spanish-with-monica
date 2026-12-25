@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp, Heading, MessageCircle, Pilcrow, Trash2 } from "luc
 import { House } from "../components/House";
 import { Story } from "../components/Story";
 import { CATEGORIES, cleanInput, VERDICTS, type Answer, type Block, type Photo } from "../lib/entry";
+import { rememberLeaving } from "./arrival";
 import { forgetDraft, newKey, part, storeDraft, type Draft, type Part } from "./draft";
 import type { Done } from "./Outcome";
 import { DeskPhoto, PhotoPicker } from "./Photos";
@@ -177,6 +178,7 @@ export function Editor({ start, onBack, onDone }: Props) {
       if (!slug) return;
       await removeEntry(slug);
       forgetDraft(slug);
+      rememberLeaving(slug, entry.title);
       onDone({ slug, title: entry.title });
     });
   const discard = () => {
