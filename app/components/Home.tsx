@@ -1,5 +1,7 @@
+import dayDoor from "../art/day-door.webp";
 import dayKeys from "../art/day-keys.webp";
 import dayLevels from "../art/day-levels.webp";
+import duskDoor from "../art/dusk-door.webp";
 import duskKeys from "../art/dusk-keys.webp";
 import duskLevels from "../art/dusk-levels.webp";
 import { CONTACT, FAQ, KEYS, LEVELS, STEPS, type SectionId } from "../content";
@@ -7,7 +9,7 @@ import { Booking } from "./Booking";
 import { Footer } from "./Footer";
 import { Go } from "./Go";
 import { Header } from "./Header";
-import { Slice } from "./Painting";
+import { Painting, Slice } from "./Painting";
 import { Portrait } from "./Portrait";
 import { Quiz } from "./Quiz";
 import { StartAt } from "./StartAt";
@@ -123,16 +125,21 @@ export function Home({ startAt }: { startAt?: SectionId }) {
 
         <section id="book" tabIndex={-1}>
           <div className="wrap enter">
-            <div>
-              <h2 lang="es">¡Pásale!</h2>
-              <p className="lead">
-                That’s “come on in”. Pick a time and start speaking. Nothing is charged online: I’ll confirm on WhatsApp,
-                and you pay by transfer or in person.
-              </p>
-              <p className="contact">
-                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-                <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
-              </p>
+            <div className="welcome">
+              <div>
+                <h2 lang="es">¡Pásale!</h2>
+                <p className="lead">
+                  That’s “come on in”. Pick a time and start speaking. Nothing is charged online: I’ll confirm on
+                  WhatsApp, and you pay by transfer or in person.
+                </p>
+                <p className="contact">
+                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                  <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+                </p>
+              </div>
+              <div className="door-ajar">
+                <Painting day={dayDoor} dusk={duskDoor} />
+              </div>
             </div>
             <Booking />
           </div>

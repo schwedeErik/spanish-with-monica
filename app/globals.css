@@ -989,7 +989,15 @@ details p {
 .enter {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 2rem clamp(2rem, 5vw, 5rem);
+  gap: 2rem clamp(2rem, 3.4vw, 3rem);
+}
+.welcome {
+  display: grid;
+  align-content: start;
+  gap: 1.6rem;
+}
+.welcome .door-ajar img {
+  aspect-ratio: 6/5;
 }
 .contact {
   display: flex;
@@ -1042,6 +1050,11 @@ body > footer .wrap {
 @media (max-width: 1100px) {
   .enter {
     grid-template-columns: 1fr;
+  }
+  .welcome {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
   }
 }
 @media (max-width: 900px) {
@@ -1248,6 +1261,13 @@ body > footer .wrap {
   }
   .contact {
     margin-top: 0.8rem;
+  }
+  .welcome {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .welcome .door-ajar img {
+    aspect-ratio: 4/3;
   }
   .calendar {
     min-height: 26rem;
