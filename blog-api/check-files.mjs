@@ -1,4 +1,4 @@
-// Runs before every deploy. Example stories and the stand-in photo exist on this computer only and
+// Runs before every deploy. Example stories exist on this computer only and
 // are ignored by git, but a build made here contains them. This keeps them off the website.
 import { execFileSync } from "node:child_process";
 

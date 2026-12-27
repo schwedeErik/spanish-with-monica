@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
-import { DOMAIN, SITE_URL } from "./content";
+import { BRAND, SITE_URL } from "./content";
 import { TIME_SCRIPT } from "./lib/time-script";
 import "./globals.css";
 
@@ -18,10 +18,10 @@ const images = [{ url: "/og.jpg?v=12", width: 1200, height: 630, alt: "A painted
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: title, template: `%s | ${DOMAIN}` },
+  title: { default: title, template: `%s | ${BRAND}` },
   description,
   alternates: { canonical: "/" },
-  openGraph: { title, description, type: "website", url: "/", siteName: DOMAIN, images },
+  openGraph: { title, description, type: "website", url: "/", siteName: BRAND, images },
   twitter: { card: "summary_large_image", title, description, images },
 };
 
@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // The script below sets data-time and the sketch class before React loads.
+    // The script below sets data-time before React loads.
     <html lang="en" data-time="day" data-scroll-behavior="smooth" className={bricolage.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: TIME_SCRIPT }} />

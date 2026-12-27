@@ -1,32 +1,32 @@
 import Image from "next/image";
-import dayPane from "../art/day-pane.webp";
-import dayWindow from "../art/day-window.webp";
-import duskPane from "../art/dusk-pane.webp";
-import duskWindow from "../art/dusk-window.webp";
+import dayDoor from "../art/day-door.webp";
+import daySprig from "../art/day-sprig.webp";
+import duskDoor from "../art/dusk-door.webp";
+import duskSprig from "../art/dusk-sprig.webp";
 import { PORTRAIT } from "../content";
 import { Painting } from "./Painting";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const showPhoto = !PORTRAIT.standIn || process.env.NODE_ENV === "development";
 
-/** Mónica at a painted window. Without a real photo the window stays closed. */
+/** Mónica’s photo with one branch of bougainvillea. With the photo switched off: an open door and two chairs. */
 export function Portrait() {
-  return (
-    <div className="window">
-      <div className="view">
-        {showPhoto ? (
-          <Image
-            src={`${BASE}${PORTRAIT.src}`}
-            alt={PORTRAIT.standIn ? "Stand-in for Mónica’s portrait" : "Mónica Ramírez"}
-            fill
-            sizes="(max-width: 900px) 60vw, 26rem"
-          />
-        ) : (
-          <Painting day={dayPane} dusk={duskPane} />
-        )}
+  if (!PORTRAIT.show)
+    return (
+      <div className="portrait door-ajar">
+        <Painting day={dayDoor} dusk={duskDoor} />
       </div>
-      <Painting day={dayWindow} dusk={duskWindow} className="frame" />
-      {showPhoto && PORTRAIT.standIn && <p className="tag">Stand-in photo, only visible locally</p>}
+    );
+  return (
+    <div className="portrait">
+      <div className="photo">
+        <Image
+          src={`${BASE}${PORTRAIT.src}`}
+          alt={PORTRAIT.alt}
+          fill
+          sizes="(max-width: 900px) 90vw, 30rem"
+        />
+      </div>
+      <Painting day={daySprig} dusk={duskSprig} className="sprig" />
     </div>
   );
 }

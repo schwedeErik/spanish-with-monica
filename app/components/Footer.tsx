@@ -1,19 +1,15 @@
-import { CONTACT, DOMAIN } from "../content";
+import { CONTACT } from "../content";
+import { Go } from "./Go";
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (
     <footer>
       <div className="wrap">
-        <p className="sign" role="img" aria-label={DOMAIN}>
-          <span aria-hidden="true">
-            spanishteacher
-            <i />
-            mx
-          </span>
-        </p>
+        <Logo />
         <div className="foot">
-          <p>Mónica Ramírez, psychologist and Spanish teacher</p>
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <Go to="oaxaca">Oaxaca guide</Go>
+          <a href={`mailto:${CONTACT.email}`}>Email</a>
           <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
         </div>
       </div>

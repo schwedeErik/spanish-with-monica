@@ -40,9 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local stand-in portrait, must never be published
-/public/monica-stand-in.*
-
 # photos uploaded while writing on this computer, before a story uses them
 /.blog-photos/
 

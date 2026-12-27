@@ -1,7 +1,7 @@
 // All words and facts on the site live here, so they can be changed without touching the design.
 
-export const DOMAIN = "spanishteacher.mx";
-export const SITE_URL = `https://${DOMAIN}`;
+export const BRAND = "Spanish with Mónica";
+export const SITE_URL = "https://spanishteacher.mx";
 
 export const CONTACT = {
   email: "monica@spanishteacher.mx",
@@ -9,13 +9,13 @@ export const CONTACT = {
   phoneHref: "tel:+529511451717",
 };
 
-// Mónica's photo. To use the real one: save it as public/monica.jpg (portrait,
-// at least 900 px wide), set src to "/monica.jpg" and standIn to false.
-// While standIn is true the photo shows in `npm run dev` only. The published
-// site shows a painted, closed window instead.
+// The photo next to "¡Hola! I'm Mónica". For a new one: replace public/monica.jpg
+// (portrait, at least 900 px wide) and update alt, which is read out to blind visitors.
+// With show: false the site shows a painted open door with two chairs instead.
 export const PORTRAIT = {
-  src: "/monica-stand-in.jpg",
-  standIn: true,
+  show: true,
+  src: "/monica.jpg",
+  alt: "A woman with long dark hair in the warm evening sun",
 };
 
 // Each of these is a section on the home page and also a real address,
@@ -24,11 +24,11 @@ export const SECTIONS = ["monica", "lessons", "levels", "prices", "book"] as con
 export type SectionId = (typeof SECTIONS)[number];
 
 export const NAV = [
-  { to: "monica", label: "Mónica" },
+  { to: "monica", label: "About" },
   { to: "lessons", label: "Lessons" },
   { to: "levels", label: "Levels" },
-  { to: "oaxaca", label: "Oaxaca" },
   { to: "prices", label: "Prices" },
+  { to: "oaxaca", label: "Oaxaca" },
 ] as const;
 
 export const DOORS = [
@@ -63,9 +63,9 @@ export const LEVELS = [
 ];
 
 export const KEYS = [
-  { name: "One key", price: "$500", detail: "1 lesson of 60 minutes", note: "Try it and see", cta: "Book one lesson" },
-  { name: "Five keys", price: "$2,000", detail: "5 lessons, $400 each", note: "Save $100 per lesson", cta: "Book five lessons" },
-  { name: "Ten keys", price: "$3,500", detail: "10 lessons, $350 each", note: "Save $150 per lesson", cta: "Book ten lessons" },
+  { name: "One key", price: "$500", detail: "1 lesson of 60 minutes", note: "Try it and see" },
+  { name: "Five keys", price: "$2,000", detail: "5 lessons, $400 each", note: "Save $100 per lesson" },
+  { name: "Ten keys", price: "$3,500", detail: "10 lessons, $350 each", note: "Save $150 per lesson" },
 ];
 
 export const FAQ = [

@@ -175,8 +175,8 @@ export function Writer() {
     <>
       <header className="bar">
         <div className="wrap">
-          <Link href="/" className="home" aria-label="spanishteacher.mx, home">
-            <Logo path="write" />
+          <Link href="/" className="home">
+            <Logo />
           </Link>
           <Link href="/oaxaca/" className="link blog">
             See the blog

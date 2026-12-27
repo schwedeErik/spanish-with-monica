@@ -63,4 +63,4 @@ Check the website, `/write/` and one email in each direction.
 - **Signed in:** for 12 hours per device, or until "Sign out".
 - **Mistakes:** every change is a commit, so any earlier version can be restored. This also means a story that was taken down stays in the repository's history.
 - **Photos** are made smaller in the browser before they are sent, which also removes hidden data such as the place they were taken.
-- **Deploying from your computer** is refused while example stories or the stand-in photo are there, because they would be published too. Push to GitHub instead.
+- **Deploying from your computer** is refused while example stories are there, because they would be published too. Push to GitHub instead.

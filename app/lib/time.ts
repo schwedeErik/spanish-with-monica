@@ -20,16 +20,3 @@ export function toggleTime() {
     // Private mode: the choice simply isn't remembered.
   }
 }
-
-const clock = new Intl.DateTimeFormat("en-US", {
-  timeZone: "America/Mexico_City",
-  hour: "numeric",
-  minute: "2-digit",
-});
-function subscribeClock(onChange: () => void) {
-  const id = setInterval(onChange, 5000);
-  return () => clearInterval(id);
-}
-/** The time in Oaxaca right now. Empty while prerendering. */
-export const useOaxacaClock = () =>
-  useSyncExternalStore(subscribeClock, () => clock.format(new Date()), () => "");

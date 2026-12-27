@@ -140,7 +140,8 @@ def house(P, S, H, base, opened=False):
     x, w, h, wall, band = H['x'], H['w'], H['h'], H['wall'], H['band']; top = base - h; bh = H.get('bh', h * .19)
     if wall == '#FFF1DC': S = dict(S, trim='#2541C8')
     d = H['door']; dw, dh = d['w'], d['h']; dcx = x + d['x']; f = dw * .15
-    holes = [arch(dcx, base, dw + 2 * f, dh + f)] + [rect(x + a['x'] - a['w'] / 2 - 12, top + a['y'] - 12, a['w'] + 24, a['h'] + 24) for a in H.get('win', [])]
+    more = [(x + e['x'], e) for e in H.get('more', [])]
+    holes = [arch(c, base, e['w'] * 1.3, e['h'] + e['w'] * .15) for c, e in [(dcx, d)] + more] + [rect(x + a['x'] - a['w'] / 2 - 12, top + a['y'] - 12, a['w'] + 24, a['h'] + 24) for a in H.get('win', [])]
     op = S['medium'] != 'wc'; g = S.get('gaps', .3)
     P.wash(rect(x, top, w, h - (0 if op else bh * .97)), wall, H.get('k', 1), holes=[] if op else holes, gaps=0 if op else g, col2=H.get('wall2'), vary=.75)
     P.wash(rect(x, base - bh, w, bh), band, H.get('kb', 1), holes=[] if op else holes, gaps=0 if op else g * .8, vary=.75)
@@ -150,6 +151,7 @@ def house(P, S, H, base, opened=False):
     P.line([(x, top), (x, base)], 2.1); P.line([(x + w, top), (x + w, base)], 2.1)
     for a in H.get('win', []): window(P, S, x + a['x'], top + a['y'], a['w'], a['h'], a.get('bal', False), a.get('lit', False) or (opened and S.get('nightlit', False)), a.get('pl', True))
     door(P, S, dcx, base, dw, dh, d['c'], opened or d.get('open', False), d.get('in', 'table'))
+    for c, e in more: door(P, S, c, base, e['w'], e['h'], e['c'], opened or e.get('open', False), e.get('in', 'table'))
     if H.get('lan'): lantern(P, S, x + H['lan'][0], top + H['lan'][1])
 
 def ground(P, S, base, W, H):
